@@ -1,4 +1,4 @@
- name: Android APK
+name: Android APK
 
   on:
     workflow_dispatch:
@@ -21,20 +21,10 @@
             distribution: temurin
             java-version: "17"
 
-        - name: Download Gradle 8.7
-          run: |
-            set -e
-            GRADLE_VERSION=8.7
-            GRADLE_DIR="$HOME/gradle-$GRADLE_VERSION"
-            if [ ! -x "$GRADLE_DIR/bin/gradle" ]; then
-              curl -fsSL -o /tmp/gradle.zip
-  "https://services.gradle.org/distributions/gradle-$GRADLE_VERSION-bin.zip"
-              unzip -q /tmp/gradle.zip -d "$HOME"
-            fi
-            echo "$GRADLE_DIR/bin" >> "$GITHUB_PATH"
-
         - name: Build debug APK
-          run: gradle --no-daemon assembleDebug
+          uses: gradle/gradle-build-action@v3
+          with:
+            arguments: assembleDebug
 
         - name: Upload APK artifact
           uses: actions/upload-artifact@v4
